@@ -1,0 +1,17 @@
+{
+  "name": "group-02-nodejs-reference",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fixed reference project of scenario 4: a Node.js app that the platform runs as a process.",
+  "license": "MIT",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  }
+}
