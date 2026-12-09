@@ -26,13 +26,15 @@ app.get('/', (request, response) => {
 `);
 });
 
-// What only a running process can answer: its own environment and start time
+// What only a running process can answer: its own environment and start time. GREETING is a variable of the
+// project (group-02-netlify-clone#183, AC-05): null when the project does not set it.
 app.get('/api/info', (request, response) => {
   response.json({
     runtime: 'node',
     node: process.version,
     port,
     environment: process.env.NODE_ENV ?? null,
+    greeting: process.env.GREETING ?? null,
     pid: process.pid,
     startedAt,
   });

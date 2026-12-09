@@ -2,14 +2,19 @@
 
 The fixed reference project of scenario 4 of [group-02-netlify-clone](https://github.com/howest-ti-sep/group-02-netlify-clone) ([#155](https://github.com/howest-ti-sep/group-02-netlify-clone/issues/155)): a Node.js app that the platform runs as a process and that answers on its own URL. Next to [victoria-ghoos/group-02-hello-world](https://github.com/victoria-ghoos/group-02-hello-world) (scenario 1) and [SeasonThapa/group-02-vite-reference](https://github.com/SeasonThapa/group-02-vite-reference) (scenario 2).
 
-This is a test fixture: the system test deploys tag `v1`, so a change on `main` does not change the test. A change the test needs gets a new tag, and the test moves to it in the same pull request.
+This is a test fixture: each system test deploys a tag (`v1` for scenario 4, `v2` for the environment variables of AC-05), so a change on `main` does not change a test. A change a test needs gets a new tag, and the test moves to it in the same pull request.
+
+| Tag | What it adds |
+| --- | --- |
+| `v1` | The app of scenario 4 ([#155](https://github.com/howest-ti-sep/group-02-netlify-clone/issues/155)) |
+| `v2` | `greeting` in `/api/info`: the value of the project's environment variable `GREETING` ([#183](https://github.com/howest-ti-sep/group-02-netlify-clone/issues/183), AC-05) |
 
 ## What it answers
 
 | Request | Answer |
 | --- | --- |
 | `GET /` | `200`, an HTML page with *Hello from Node.js!* |
-| `GET /api/info` | `200`, JSON with `runtime`, `node`, `port`, `environment` (`NODE_ENV`), `pid` and `startedAt` |
+| `GET /api/info` | `200`, JSON with `runtime`, `node`, `port`, `environment` (`NODE_ENV`), `greeting` (`GREETING`, from `v2`), `pid` and `startedAt` |
 | Anything else, also `/package.json` or `/server.js` | `404`: the app answers, not a file server |
 
 ## What the platform expects of it
